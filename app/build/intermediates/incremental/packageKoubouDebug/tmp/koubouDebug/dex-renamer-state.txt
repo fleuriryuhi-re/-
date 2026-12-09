@@ -1,4 +1,4 @@
-#Wed Dec 09 10:22:16 JST 2026
+#Wed Dec 09 21:22:33 JST 2026
 base.0=/home/claude/JpTracker/app/build/intermediates/dex/koubouDebug/mergeExtDexKoubouDebug/classes.dex
 base.1=/home/claude/JpTracker/app/build/intermediates/dex/koubouDebug/mergeProjectDexKoubouDebug/0/classes.dex
 base.2=/home/claude/JpTracker/app/build/intermediates/dex/koubouDebug/mergeProjectDexKoubouDebug/15/classes.dex

@@ -12,6 +12,10 @@
         "source": "/root/.gradle/daemon/8.4/com.misagi.jptracker.app-main-8:/layout/activity_main.xml"
     },
     {
+        "merged": "com.misagi.jptracker.app-merged_res-4:/layout_activity_main.xml.flat",
+        "source": "com.misagi.jptracker.app-main-8:/layout/activity_main.xml"
+    },
+    {
         "merged": "/root/.gradle/daemon/8.4/com.misagi.jptracker.app-merged_res-4:/drawable_ic_launcher.png.flat",
         "source": "/root/.gradle/daemon/8.4/com.misagi.jptracker.app-main-8:/drawable/ic_launcher.png"
     },
@@ -30,10 +34,6 @@
     {
         "merged": "/root/.gradle/daemon/8.4/com.misagi.jptracker.app-merged_res-4:/mipmap-xhdpi_ic_launcher.png.flat",
         "source": "/root/.gradle/daemon/8.4/com.misagi.jptracker.app-main-8:/mipmap-xhdpi/ic_launcher.png"
-    },
-    {
-        "merged": "com.misagi.jptracker.app-merged_res-4:/layout_item_history.xml.flat",
-        "source": "com.misagi.jptracker.app-main-8:/layout/item_history.xml"
     },
     {
         "merged": "/root/.gradle/daemon/8.4/com.misagi.jptracker.app-merged_res-4:/xml_ocr_file_paths.xml.flat",

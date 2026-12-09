@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.misagi.jptracker"
     android:versionCode="78"
-    android:versionName="7.8.5" >
+    android:versionName="7.9.1" >
 
     <uses-sdk
         android:minSdkVersion="23"

@@ -18,8 +18,8 @@ public class UpdateScheduler {
     public static final String ACTION_AUTO_UPDATE = "com.misagi.jptracker.AUTO_UPDATE";
     private static final int REQ_CODE = 7701;
 
-    /** ポーリング間隔（1時間） */
-    public static final long INTERVAL_MS = 60L * 60L * 1000L;
+    /** ポーリング間隔（15分） */
+    public static final long INTERVAL_MS = 15L * 60L * 1000L;
     /** 初回発火までの遅延（動作確認しやすいよう短め・1分） */
     public static final long FIRST_DELAY_MS = 60L * 1000L;
 

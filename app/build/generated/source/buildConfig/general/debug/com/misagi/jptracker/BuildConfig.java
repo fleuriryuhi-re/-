@@ -9,7 +9,7 @@ public final class BuildConfig {
   public static final String BUILD_TYPE = "debug";
   public static final String FLAVOR = "general";
   public static final int VERSION_CODE = 78;
-  public static final String VERSION_NAME = "7.8.5";
+  public static final String VERSION_NAME = "7.9.1";
   // Field from product flavor: general
   public static final boolean IS_KOUBOU = false;
 }

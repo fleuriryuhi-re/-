@@ -44,6 +44,7 @@ public class ScanHistoryManager {
         public String         statusLabel    = "";   // 例: "配達済み", "配送中"
         public String         latestEvent    = "";   // 最新イベント文字列
         public boolean        pinned         = false; // ピン止め
+        public String         tag            = "";    // "personal" or "customer"（空=未分類）
 
         public ScanRecord(String timestamp, String carrierEmoji, String carrierName,
                           String trackingNumber, String trackingUrl,
@@ -135,6 +136,7 @@ public class ScanHistoryManager {
                 r.statusLabel = o.optString("sl", "");
                 r.latestEvent = o.optString("le", "");
                 r.pinned = o.optBoolean("pin", false);
+                r.tag = o.optString("tag", "");
                 result.add(r);
             }
         } catch (Exception e) {
@@ -147,6 +149,18 @@ public class ScanHistoryManager {
     public void remove(String trackingNumber) {
         List<ScanRecord> list = loadAll();
         list.removeIf(r -> trackingNumber.equals(r.trackingNumber));
+        saveAll(list);
+    }
+
+    /** タグ更新（personal / customer） */
+    public void updateTag(String trackingNumber, String tag) {
+        List<ScanRecord> list = loadAll();
+        for (ScanRecord r : list) {
+            if (trackingNumber.equals(r.trackingNumber)) {
+                r.tag = tag != null ? tag : "";
+                break;
+            }
+        }
         saveAll(list);
     }
 
@@ -184,6 +198,7 @@ public class ScanHistoryManager {
                 o.put("sl",      r.statusLabel);
                 o.put("le",      r.latestEvent);
                 o.put("pin",     r.pinned);
+                o.put("tag",     r.tag != null ? r.tag : "");
                 arr.put(o);
             }
             prefs.edit().putString(KEY_RECORDS, arr.toString()).apply();

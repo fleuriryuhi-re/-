@@ -1255,9 +1255,12 @@ id submit_area
 id supportScrollUp
 id swipeActions
 id tabAll
+id tabCustomer
 id tabDelivered
 id tabInTransit
 id tabMode
+id tabPersonal
+id tabTagAll
 id tag_accessibility_actions
 id tag_accessibility_clickable_spans
 id tag_accessibility_heading
