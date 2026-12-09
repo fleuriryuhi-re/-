@@ -71,7 +71,13 @@ public class MainActivity extends AppCompatActivity {
     private static final int TAB_IN_TRANSIT  = 1;
     private static final int TAB_DELIVERED   = 2;
 
+    // タグタブ（個人用 / 顧客用）
+    private static final int TAG_ALL       = 0;
+    private static final int TAG_PERSONAL  = 1;
+    private static final int TAG_CUSTOMER  = 2;
+
     private int currentTab = TAB_ALL;
+    private int currentTagTab = TAG_ALL;
 
     private ToughpadScannerHelper scanner;
     private TextView tvStatus;
@@ -87,6 +93,9 @@ public class MainActivity extends AppCompatActivity {
     private Button tabAll;
     private Button tabInTransit;
     private Button tabDelivered;
+    private Button tabTagAll;
+    private Button tabPersonal;
+    private Button tabCustomer;
 
     private Button btnRefreshStatus;
     private Button btnOcrScan;
@@ -120,6 +129,9 @@ public class MainActivity extends AppCompatActivity {
         tabAll          = findViewById(R.id.tabAll);
         tabInTransit    = findViewById(R.id.tabInTransit);
         tabDelivered    = findViewById(R.id.tabDelivered);
+        tabTagAll       = findViewById(R.id.tabTagAll);
+        tabPersonal     = findViewById(R.id.tabPersonal);
+        tabCustomer     = findViewById(R.id.tabCustomer);
         btnRefreshStatus = findViewById(R.id.btnRefreshStatus);
         btnOcrScan       = findViewById(R.id.btnOcrScan);
 
@@ -357,6 +369,10 @@ public class MainActivity extends AppCompatActivity {
         tabAll.setOnClickListener(v -> selectTab(TAB_ALL));
         tabInTransit.setOnClickListener(v -> selectTab(TAB_IN_TRANSIT));
         tabDelivered.setOnClickListener(v -> selectTab(TAB_DELIVERED));
+
+        tabTagAll.setOnClickListener(v -> selectTagTab(TAG_ALL));
+        tabPersonal.setOnClickListener(v -> selectTagTab(TAG_PERSONAL));
+        tabCustomer.setOnClickListener(v -> selectTagTab(TAG_CUSTOMER));
         updateTabAppearance();
     }
 
@@ -366,8 +382,14 @@ public class MainActivity extends AppCompatActivity {
         refreshHistory();
     }
 
+    private void selectTagTab(int tagTab) {
+        currentTagTab = tagTab;
+        updateTabAppearance();
+        refreshHistory();
+    }
+
     private void updateTabAppearance() {
-        // アクティブタブ: 青 / 非アクティブ: 暗いグレー
+        // ステータスタブ: アクティブ青 / 非アクティブ暗いグレー
         int activeColor   = 0xFF1565C0;
         int inactiveColor = 0xFF263238;
         int activeText    = 0xFFFFFFFF;
@@ -384,6 +406,22 @@ public class MainActivity extends AppCompatActivity {
         tabDelivered.setBackgroundTintList(
                 android.content.res.ColorStateList.valueOf(currentTab == TAB_DELIVERED ? activeColor : inactiveColor));
         tabDelivered.setTextColor(currentTab == TAB_DELIVERED ? activeText : inactiveText);
+
+        // タグタブ: アクティブティール / 非アクティブ暗いグレー
+        int tagActive   = 0xFF37474F;
+        int tagInactive = 0xFF263238;
+
+        tabTagAll.setBackgroundTintList(
+                android.content.res.ColorStateList.valueOf(currentTagTab == TAG_ALL ? tagActive : tagInactive));
+        tabTagAll.setTextColor(currentTagTab == TAG_ALL ? activeText : inactiveText);
+
+        tabPersonal.setBackgroundTintList(
+                android.content.res.ColorStateList.valueOf(currentTagTab == TAG_PERSONAL ? tagActive : tagInactive));
+        tabPersonal.setTextColor(currentTagTab == TAG_PERSONAL ? activeText : inactiveText);
+
+        tabCustomer.setBackgroundTintList(
+                android.content.res.ColorStateList.valueOf(currentTagTab == TAG_CUSTOMER ? tagActive : tagInactive));
+        tabCustomer.setTextColor(currentTagTab == TAG_CUSTOMER ? activeText : inactiveText);
     }
 
     // ========================================================================
@@ -1200,6 +1238,23 @@ public class MainActivity extends AppCompatActivity {
     // 追跡先選択ダイアログ
     // ========================================================================
 
+    /** タグ選択ダイアログ（スキャン後 & 既存番号から） */
+    private void showTagPicker(String trackingNumber) {
+        new AlertDialog.Builder(this)
+                .setTitle("🏷 タグ付け: " + trackingNumber)
+                .setItems(new String[]{"🏠 個人用", "🤝 顧客用", "🚫 タグなし"}, (d, w) -> {
+                    String tag;
+                    if (w == 0) tag = "personal";
+                    else if (w == 1) tag = "customer";
+                    else tag = "";
+                    historyManager.updateTag(trackingNumber, tag);
+                    refreshHistory();
+                    String label = w == 0 ? "個人用" : w == 1 ? "顧客用" : "タグなし";
+                    Toast.makeText(this, "🏷 " + label + "に設定", Toast.LENGTH_SHORT).show();
+                })
+                .show();
+    }
+
     private void showTrackingPicker(CarrierDetector.DetectionResult detection,
                                     String rawText, String symbology) {
         List<String> labels = new ArrayList<>();
@@ -1239,6 +1294,9 @@ public class MainActivity extends AppCompatActivity {
                     // 17track に自動登録（バックグラウンド）
                     autoRegisterWith17Track(detection.trackingNumber);
 
+                    // タグ選択ダイアログ
+                    showTagPicker(detection.trackingNumber);
+
                     Intent intent = new Intent(this, TrackingActivity.class);
                     intent.putExtra(TrackingActivity.EXTRA_TRACKING_URL, urls.get(which));
                     intent.putExtra(TrackingActivity.EXTRA_CARRIER, labels.get(which));
@@ -1269,9 +1327,25 @@ public class MainActivity extends AppCompatActivity {
     private void refreshHistory() {
         List<ScanHistoryManager.ScanRecord> all = historyManager.loadAll();
 
-        // タブでフィルタ
-        List<ScanHistoryManager.ScanRecord> filtered = new ArrayList<>();
+        // タグタブでフィルタ
+        List<ScanHistoryManager.ScanRecord> tagFiltered = new ArrayList<>();
         for (ScanHistoryManager.ScanRecord r : all) {
+            switch (currentTagTab) {
+                case TAG_PERSONAL:
+                    if ("personal".equals(r.tag)) tagFiltered.add(r);
+                    break;
+                case TAG_CUSTOMER:
+                    if ("customer".equals(r.tag)) tagFiltered.add(r);
+                    break;
+                default: // TAG_ALL
+                    tagFiltered.add(r);
+                    break;
+            }
+        }
+
+        // ステータスタブでフィルタ
+        List<ScanHistoryManager.ScanRecord> filtered = new ArrayList<>();
+        for (ScanHistoryManager.ScanRecord r : tagFiltered) {
             switch (currentTab) {
                 case TAB_IN_TRANSIT:
                     if (r.deliveryStatus == ScanHistoryManager.DeliveryStatus.IN_TRANSIT
@@ -1290,10 +1364,20 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
-        // タブラベルに件数を反映
-        tabAll.setText("すべて(" + all.size() + ")");
-        long inTransitCount = 0, deliveredCount = 0;
+        // タグタブラベルに件数を反映
+        long personalCount = 0, customerCount = 0;
         for (ScanHistoryManager.ScanRecord r : all) {
+            if ("personal".equals(r.tag)) personalCount++;
+            else if ("customer".equals(r.tag)) customerCount++;
+        }
+        tabTagAll.setText("🏷 全荷物(" + all.size() + ")");
+        tabPersonal.setText("🏠 個人(" + personalCount + ")");
+        tabCustomer.setText("🤝 顧客(" + customerCount + ")");
+
+        // ステータスタブラベルに件数を反映（タグフィルタ後）
+        tabAll.setText("すべて(" + tagFiltered.size() + ")");
+        long inTransitCount = 0, deliveredCount = 0;
+        for (ScanHistoryManager.ScanRecord r : tagFiltered) {
             if (r.deliveryStatus == ScanHistoryManager.DeliveryStatus.IN_TRANSIT
                     || r.deliveryStatus == ScanHistoryManager.DeliveryStatus.ALERT) {
                 inTransitCount++;
@@ -1478,7 +1562,7 @@ public class MainActivity extends AppCompatActivity {
             tvNumber.setOnLongClickListener(v -> {
                 new AlertDialog.Builder(MainActivity.this)
                         .setTitle(rec.trackingNumber)
-                        .setItems(new String[]{"📋 追跡番号をコピー", "📤 追跡番号を共有", "🔄 ステータスを更新"}, (d, w) -> {
+                        .setItems(new String[]{"📋 追跡番号をコピー", "📤 追跡番号を共有", "🏷 タグ変更", "🔄 ステータスを更新"}, (d, w) -> {
                             if (w == 0) {
                                 android.content.ClipboardManager cm =
                                         (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
@@ -1491,6 +1575,8 @@ public class MainActivity extends AppCompatActivity {
                                 shareIntent.setType("text/plain");
                                 shareIntent.putExtra(Intent.EXTRA_TEXT, "追跡番号: " + rec.trackingNumber);
                                 startActivity(Intent.createChooser(shareIntent, "追跡番号を共有"));
+                            } else if (w == 2) {
+                                showTagPicker(rec.trackingNumber);
                             } else {
                                 refreshSingleStatus(rec.trackingNumber);
                             }
