@@ -1042,7 +1042,7 @@ public class MainActivity extends AppCompatActivity {
 
         // 4) 国内追跡番号: 数字10-14桁
         java.util.regex.Matcher m4 = java.util.regex.Pattern
-                .compile("[0-9][0-9\\-\\s]{8,16}[0-9]")
+                .compile("[0-9][0-9\\-]{8,16}[0-9]")
                 .matcher(normalized);
         while (m4.find()) {
             String raw = m4.group().replaceAll("[^0-9]", "");
@@ -1478,7 +1478,7 @@ public class MainActivity extends AppCompatActivity {
             tvNumber.setOnLongClickListener(v -> {
                 new AlertDialog.Builder(MainActivity.this)
                         .setTitle(rec.trackingNumber)
-                        .setItems(new String[]{"📋 追跡番号をコピー", "🔄 ステータスを更新"}, (d, w) -> {
+                        .setItems(new String[]{"📋 追跡番号をコピー", "📤 追跡番号を共有", "🔄 ステータスを更新"}, (d, w) -> {
                             if (w == 0) {
                                 android.content.ClipboardManager cm =
                                         (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
@@ -1486,6 +1486,11 @@ public class MainActivity extends AppCompatActivity {
                                         "tracking", rec.trackingNumber));
                                 Toast.makeText(MainActivity.this, "📋 コピー: " + rec.trackingNumber,
                                         Toast.LENGTH_SHORT).show();
+                            } else if (w == 1) {
+                                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                                shareIntent.setType("text/plain");
+                                shareIntent.putExtra(Intent.EXTRA_TEXT, "追跡番号: " + rec.trackingNumber);
+                                startActivity(Intent.createChooser(shareIntent, "追跡番号を共有"));
                             } else {
                                 refreshSingleStatus(rec.trackingNumber);
                             }
