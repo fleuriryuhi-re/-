@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false">
+
+    <!-- 背面: スワイプで出てくるアクションボタン -->
+    <LinearLayout
+        android:id="@+id/swipeActions"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:gravity="end|center_vertical"
+        android:background="#1A1A1A"
+        android:paddingEnd="8dp">
+
+        <!-- ピン止め -->
+        <TextView
+            android:id="@+id/btnPin"
+            android:layout_width="56dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="📌"
+            android:textSize="22sp"
+            android:background="#2E7D32"
+            android:layout_marginEnd="4dp"/>
+
+        <!-- ゴミ箱 -->
+        <TextView
+            android:id="@+id/btnDelete"
+            android:layout_width="56dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="🗑"
+            android:textSize="22sp"
+            android:background="#C62828"/>
+    </LinearLayout>
+
+    <!-- 前面: 通常コンテンツ（スライドする） -->
+    <LinearLayout
+        android:id="@+id/foreground"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:gravity="center_vertical"
+        android:background="#1A1A1A"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- キャリア絵文字 -->
+        <TextView
+            android:id="@+id/tvItemEmoji"
+            android:layout_width="36dp"
+            android:layout_height="wrap_content"
+            android:textSize="20sp"
+            android:gravity="center"/>
+
+        <!-- 中央テキスト -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp">
+
+            <!-- キャリア名 -->
+            <TextView
+                android:id="@+id/tvItemCarrier"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#E0E0E0"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
+
+            <!-- 追跡番号（長押しで詳細遷移） -->
+            <TextView
+                android:id="@+id/tvItemNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#90CAF9"
+                android:textSize="13sp"
+                android:fontFamily="monospace"
+                android:clickable="true"
+                android:focusable="true"
+                android:longClickable="true"
+                android:background="?android:attr/selectableItemBackground"/>
+
+        </LinearLayout>
+
+        <!-- 日時（タップでアクション表示） -->
+        <TextView
+            android:id="@+id/tvItemTime"
+            android:layout_width="80dp"
+            android:layout_height="match_parent"
+            android:textColor="#616161"
+            android:textSize="11sp"
+            android:gravity="center_vertical|end"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?android:attr/selectableItemBackground"/>
+
+    </LinearLayout>
+
+</FrameLayout>

@@ -1,0 +1,84 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdk 34
+    buildToolsVersion "34.0.0"
+    namespace "com.misagi.jptracker"
+
+    defaultConfig {
+        applicationId "com.misagi.jptracker"
+        minSdkVersion    (project.hasProperty('MINSDK')  ? MINSDK.toInteger()  : 23)
+        targetSdkVersion (project.hasProperty('TGTSDK')  ? TGTSDK.toInteger()  : 28)
+        versionCode 78
+        versionName (project.hasProperty('VNAME') ? VNAME : "7.6.1")
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        // API23でもStream/java.util.function/Optional等を使えるようにする（根本対応）
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    flavorDimensions "edition"
+    productFlavors {
+        koubou {
+            dimension "edition"
+            // 御鷺優姫工房版 — フル機能・課金なし
+            applicationIdSuffix ""
+            buildConfigField "boolean", "IS_KOUBOU", "true"
+            resValue "string", "app_name", "JpTracker 工房版"
+        }
+        general {
+            dimension "edition"
+            // 一般版 — OCR+自動更新は課金
+            applicationIdSuffix ""
+            buildConfigField "boolean", "IS_KOUBOU", "false"
+            resValue "string", "app_name", "JpTracker"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+        debug {
+            debuggable true
+        }
+    }
+
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['libs']
+        }
+    }
+}
+
+dependencies {
+    // core library desugaring (API23でjava.time/stream/function等をバックポート)
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+
+    // ローカルlib (ZXing + ToughpadSDK AAR)
+    implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
+
+    // AndroidX (Maven)
+    implementation 'androidx.appcompat:appcompat:1.4.2'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+
+    // ZXing (Maven)
+    implementation 'com.google.zxing:core:3.5.2'
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+
+    // HTMLパーサー (直接スクレイピング用)
+    implementation 'org.jsoup:jsoup:1.17.2'
+
+    // ML Kit Text Recognition (OCR)
+    implementation 'com.google.mlkit:text-recognition:16.0.0'
+
+    // Google Play Billing (課金: OCR+自動更新プレミアム)
+    implementation 'com.android.billingclient:billing:6.1.0'
+}
