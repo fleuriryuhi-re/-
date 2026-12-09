@@ -1,0 +1,311 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.misagi.jptracker"
+4    android:versionCode="78"
+5    android:versionName="7.8.5" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="23"
+9        android:targetSdkVersion="28" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:5:5-67
+11-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:5:22-64
+12    <uses-permission android:name="com.android.vending.BILLING" />
+12-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:6:5-67
+12-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:6:22-64
+13    <uses-permission android:name="android.permission.CAMERA" />
+13-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:7:5-65
+13-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:7:22-62
+14
+15    <uses-feature
+15-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:8:5-85
+16        android:name="android.hardware.camera"
+16-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:8:19-57
+17        android:required="false" />
+17-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:8:58-82
+18    <!-- バックグラウンド自動更新＋通知用 -->
+19    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+19-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:10:5-81
+19-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:10:22-78
+20    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+20-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:11:5-77
+20-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:11:22-74
+21    <uses-permission android:name="android.permission.WAKE_LOCK" />
+21-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:12:5-68
+21-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:12:22-65
+22
+23    <uses-feature
+23-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:28:5-30:36
+24        android:name="android.hardware.camera.front"
+24-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:29:9-53
+25        android:required="false" /> <!-- TODO replace above two with next line after Android 4.2 -->
+25-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:30:9-33
+26    <!-- <uses-feature android:name="android.hardware.camera.any"/> -->
+27    <uses-feature
+27-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:33:5-35:36
+28        android:name="android.hardware.camera.autofocus"
+28-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:34:9-57
+29        android:required="false" />
+29-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:35:9-33
+30    <uses-feature
+30-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:36:5-38:36
+31        android:name="android.hardware.camera.flash"
+31-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:37:9-53
+32        android:required="false" />
+32-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:38:9-33
+33    <uses-feature
+33-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:39:5-41:36
+34        android:name="android.hardware.screen.landscape"
+34-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:40:9-57
+35        android:required="false" />
+35-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:41:9-33
+36    <uses-feature
+36-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:42:5-44:36
+37        android:name="android.hardware.wifi"
+37-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:43:9-45
+38        android:required="false" />
+38-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:44:9-33
+39
+40    <queries>
+40-->[com.android.billingclient:billing:6.1.0] /root/.gradle/caches/transforms-3/62f1dffa659bb571e85d18183bb5eea3/transformed/jetified-billing-6.1.0/AndroidManifest.xml:12:5-16:15
+41        <intent>
+41-->[com.android.billingclient:billing:6.1.0] /root/.gradle/caches/transforms-3/62f1dffa659bb571e85d18183bb5eea3/transformed/jetified-billing-6.1.0/AndroidManifest.xml:13:9-15:18
+42            <action android:name="com.android.vending.billing.InAppBillingService.BIND" />
+42-->[com.android.billingclient:billing:6.1.0] /root/.gradle/caches/transforms-3/62f1dffa659bb571e85d18183bb5eea3/transformed/jetified-billing-6.1.0/AndroidManifest.xml:14:13-91
+42-->[com.android.billingclient:billing:6.1.0] /root/.gradle/caches/transforms-3/62f1dffa659bb571e85d18183bb5eea3/transformed/jetified-billing-6.1.0/AndroidManifest.xml:14:21-88
+43        </intent>
+44    </queries> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
+45    <!-- <uses-sdk android:minSdkVersion="14"/> -->
+46    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+46-->[com.google.android.datatransport:transport-backend-cct:3.1.8] /root/.gradle/caches/transforms-3/8fce61937c9e1e5c78df999315974a57/transformed/jetified-transport-backend-cct-3.1.8/AndroidManifest.xml:24:5-79
+46-->[com.google.android.datatransport:transport-backend-cct:3.1.8] /root/.gradle/caches/transforms-3/8fce61937c9e1e5c78df999315974a57/transformed/jetified-transport-backend-cct-3.1.8/AndroidManifest.xml:24:22-76
+47
+48    <application
+48-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:14:5-61:19
+49        android:allowBackup="true"
+49-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:15:9-35
+50        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+50-->[androidx.core:core:1.7.0] /root/.gradle/caches/transforms-3/9a141b42804cd39170e99a36754c56d4/transformed/core-1.7.0/AndroidManifest.xml:24:18-86
+51        android:debuggable="true"
+52        android:extractNativeLibs="false"
+53        android:icon="@mipmap/ic_launcher"
+53-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:16:9-43
+54        android:label="@string/app_name"
+54-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:17:9-41
+55        android:theme="@style/AppTheme"
+55-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:18:9-40
+56        android:usesCleartextTraffic="true" >
+56-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:19:9-44
+57        <activity
+57-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:21:9-29:20
+58            android:name="com.misagi.jptracker.MainActivity"
+58-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:22:13-41
+59            android:screenOrientation="portrait"
+59-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:23:13-49
+60            android:windowSoftInputMode="adjustResize" >
+60-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:24:13-55
+61            <intent-filter>
+61-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:25:13-28:29
+62                <action android:name="android.intent.action.MAIN" />
+62-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:26:17-69
+62-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:26:25-66
+63
+64                <category android:name="android.intent.category.LAUNCHER" />
+64-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:27:17-77
+64-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:27:27-74
+65            </intent-filter>
+66        </activity>
+67        <activity
+67-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:31:9-33:52
+68            android:name="com.misagi.jptracker.TrackingActivity"
+68-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:32:13-45
+69            android:screenOrientation="portrait" />
+69-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:33:13-49
+70
+71        <!-- バックグラウンド自動更新：1時間ごとのアラーム受信 -->
+72        <receiver
+72-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:36:9-38:40
+73            android:name="com.misagi.jptracker.UpdateReceiver"
+73-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:37:13-43
+74            android:exported="false" />
+74-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:38:13-37
+75
+76        <!-- 再起動後にアラームを再設定 -->
+77        <receiver
+77-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:41:9-48:20
+78            android:name="com.misagi.jptracker.BootReceiver"
+78-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:42:13-41
+79            android:exported="true" >
+79-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:43:13-36
+80            <intent-filter>
+80-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:44:13-47:29
+81                <action android:name="android.intent.action.BOOT_COMPLETED" />
+81-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:45:17-79
+81-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:45:25-76
+82                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+82-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:46:17-82
+82-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:46:25-79
+83            </intent-filter>
+84        </receiver>
+85
+86        <!-- OCR撮影用 FileProvider -->
+87        <provider
+88            android:name="androidx.core.content.FileProvider"
+88-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:52:13-62
+89            android:authorities="com.misagi.jptracker.fileprovider"
+89-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:53:13-64
+90            android:exported="false"
+90-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:54:13-37
+91            android:grantUriPermissions="true" >
+91-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:55:13-47
+92            <meta-data
+92-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:56:13-58:58
+93                android:name="android.support.FILE_PROVIDER_PATHS"
+93-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:57:17-67
+94                android:resource="@xml/ocr_file_paths" />
+94-->/home/claude/JpTracker/app/src/main/AndroidManifest.xml:58:17-55
+95        </provider>
+96
+97        <activity
+97-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:47:9-53:63
+98            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+98-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:48:13-74
+99            android:clearTaskOnLaunch="true"
+99-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:49:13-45
+100            android:screenOrientation="sensorLandscape"
+100-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:50:13-56
+101            android:stateNotNeeded="true"
+101-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:51:13-42
+102            android:theme="@style/zxing_CaptureTheme"
+102-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:52:13-54
+103            android:windowSoftInputMode="stateAlwaysHidden" />
+103-->[com.journeyapps:zxing-android-embedded:4.3.0] /root/.gradle/caches/transforms-3/2878a9a170f20435b8007fb71701bdad/transformed/jetified-zxing-android-embedded-4.3.0/AndroidManifest.xml:53:13-60
+104
+105        <meta-data
+105-->[com.android.billingclient:billing:6.1.0] /root/.gradle/caches/transforms-3/62f1dffa659bb571e85d18183bb5eea3/transformed/jetified-billing-6.1.0/AndroidManifest.xml:19:9-21:37
+106            android:name="com.google.android.play.billingclient.version"
+106-->[com.android.billingclient:billing:6.1.0] /root/.gradle/caches/transforms-3/62f1dffa659bb571e85d18183bb5eea3/transformed/jetified-billing-6.1.0/AndroidManifest.xml:20:13-73
+107            android:value="6.1.0" />
+107-->[com.android.billingclient:billing:6.1.0] /root/.gradle/caches/transforms-3/62f1dffa659bb571e85d18183bb5eea3/transformed/jetified-billing-6.1.0/AndroidManifest.xml:21:13-34
+108
+109        <activity
+109-->[com.android.billingclient:billing:6.1.0] /root/.gradle/caches/transforms-3/62f1dffa659bb571e85d18183bb5eea3/transformed/jetified-billing-6.1.0/AndroidManifest.xml:23:9-27:75
+110            android:name="com.android.billingclient.api.ProxyBillingActivity"
+110-->[com.android.billingclient:billing:6.1.0] /root/.gradle/caches/transforms-3/62f1dffa659bb571e85d18183bb5eea3/transformed/jetified-billing-6.1.0/AndroidManifest.xml:24:13-78
+111            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+111-->[com.android.billingclient:billing:6.1.0] /root/.gradle/caches/transforms-3/62f1dffa659bb571e85d18183bb5eea3/transformed/jetified-billing-6.1.0/AndroidManifest.xml:25:13-96
+112            android:exported="false"
+112-->[com.android.billingclient:billing:6.1.0] /root/.gradle/caches/transforms-3/62f1dffa659bb571e85d18183bb5eea3/transformed/jetified-billing-6.1.0/AndroidManifest.xml:26:13-37
+113            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+113-->[com.android.billingclient:billing:6.1.0] /root/.gradle/caches/transforms-3/62f1dffa659bb571e85d18183bb5eea3/transformed/jetified-billing-6.1.0/AndroidManifest.xml:27:13-72
+114
+115        <service
+115-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.0.0] /root/.gradle/caches/transforms-3/24a8a51872f0c007bc47af2ba39695a9/transformed/jetified-play-services-mlkit-text-recognition-common-19.0.0/AndroidManifest.xml:9:9-15:19
+116            android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+116-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.0.0] /root/.gradle/caches/transforms-3/24a8a51872f0c007bc47af2ba39695a9/transformed/jetified-play-services-mlkit-text-recognition-common-19.0.0/AndroidManifest.xml:10:13-91
+117            android:directBootAware="true"
+117-->[com.google.mlkit:common:18.8.0] /root/.gradle/caches/transforms-3/ccd5dddb169e284325319ed245d46a32/transformed/jetified-common-18.8.0/AndroidManifest.xml:17:13-43
+118            android:exported="false" >
+118-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.0.0] /root/.gradle/caches/transforms-3/24a8a51872f0c007bc47af2ba39695a9/transformed/jetified-play-services-mlkit-text-recognition-common-19.0.0/AndroidManifest.xml:11:13-37
+119            <meta-data
+119-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.0.0] /root/.gradle/caches/transforms-3/24a8a51872f0c007bc47af2ba39695a9/transformed/jetified-play-services-mlkit-text-recognition-common-19.0.0/AndroidManifest.xml:12:13-14:85
+120                android:name="com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar"
+120-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.0.0] /root/.gradle/caches/transforms-3/24a8a51872f0c007bc47af2ba39695a9/transformed/jetified-play-services-mlkit-text-recognition-common-19.0.0/AndroidManifest.xml:13:17-114
+121                android:value="com.google.firebase.components.ComponentRegistrar" />
+121-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.0.0] /root/.gradle/caches/transforms-3/24a8a51872f0c007bc47af2ba39695a9/transformed/jetified-play-services-mlkit-text-recognition-common-19.0.0/AndroidManifest.xml:14:17-82
+122            <meta-data
+122-->[com.google.mlkit:vision-common:17.3.0] /root/.gradle/caches/transforms-3/997360ad135adde2d873a3d401a7181c/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:12:13-14:85
+123                android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
+123-->[com.google.mlkit:vision-common:17.3.0] /root/.gradle/caches/transforms-3/997360ad135adde2d873a3d401a7181c/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:13:17-124
+124                android:value="com.google.firebase.components.ComponentRegistrar" />
+124-->[com.google.mlkit:vision-common:17.3.0] /root/.gradle/caches/transforms-3/997360ad135adde2d873a3d401a7181c/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:14:17-82
+125            <meta-data
+125-->[com.google.mlkit:common:18.8.0] /root/.gradle/caches/transforms-3/ccd5dddb169e284325319ed245d46a32/transformed/jetified-common-18.8.0/AndroidManifest.xml:20:13-22:85
+126                android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
+126-->[com.google.mlkit:common:18.8.0] /root/.gradle/caches/transforms-3/ccd5dddb169e284325319ed245d46a32/transformed/jetified-common-18.8.0/AndroidManifest.xml:21:17-120
+127                android:value="com.google.firebase.components.ComponentRegistrar" />
+127-->[com.google.mlkit:common:18.8.0] /root/.gradle/caches/transforms-3/ccd5dddb169e284325319ed245d46a32/transformed/jetified-common-18.8.0/AndroidManifest.xml:22:17-82
+128        </service>
+129
+130        <provider
+130-->[com.google.mlkit:common:18.8.0] /root/.gradle/caches/transforms-3/ccd5dddb169e284325319ed245d46a32/transformed/jetified-common-18.8.0/AndroidManifest.xml:9:9-13:38
+131            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+131-->[com.google.mlkit:common:18.8.0] /root/.gradle/caches/transforms-3/ccd5dddb169e284325319ed245d46a32/transformed/jetified-common-18.8.0/AndroidManifest.xml:10:13-78
+132            android:authorities="com.misagi.jptracker.mlkitinitprovider"
+132-->[com.google.mlkit:common:18.8.0] /root/.gradle/caches/transforms-3/ccd5dddb169e284325319ed245d46a32/transformed/jetified-common-18.8.0/AndroidManifest.xml:11:13-69
+133            android:exported="false"
+133-->[com.google.mlkit:common:18.8.0] /root/.gradle/caches/transforms-3/ccd5dddb169e284325319ed245d46a32/transformed/jetified-common-18.8.0/AndroidManifest.xml:12:13-37
+134            android:initOrder="99" />
+134-->[com.google.mlkit:common:18.8.0] /root/.gradle/caches/transforms-3/ccd5dddb169e284325319ed245d46a32/transformed/jetified-common-18.8.0/AndroidManifest.xml:13:13-35
+135
+136        <activity
+136-->[com.google.android.gms:play-services-base:18.1.0] /root/.gradle/caches/transforms-3/550f97feb966acf1d1b38c30c403cf3a/transformed/jetified-play-services-base-18.1.0/AndroidManifest.xml:20:9-22:45
+137            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+137-->[com.google.android.gms:play-services-base:18.1.0] /root/.gradle/caches/transforms-3/550f97feb966acf1d1b38c30c403cf3a/transformed/jetified-play-services-base-18.1.0/AndroidManifest.xml:20:19-85
+138            android:exported="false"
+138-->[com.google.android.gms:play-services-base:18.1.0] /root/.gradle/caches/transforms-3/550f97feb966acf1d1b38c30c403cf3a/transformed/jetified-play-services-base-18.1.0/AndroidManifest.xml:22:19-43
+139            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+139-->[com.google.android.gms:play-services-base:18.1.0] /root/.gradle/caches/transforms-3/550f97feb966acf1d1b38c30c403cf3a/transformed/jetified-play-services-base-18.1.0/AndroidManifest.xml:21:19-78
+140
+141        <meta-data
+141-->[com.google.android.gms:play-services-basement:18.1.0] /root/.gradle/caches/transforms-3/4960d96c561e6858a06c7c4ebe9984d1/transformed/jetified-play-services-basement-18.1.0/AndroidManifest.xml:21:9-23:69
+142            android:name="com.google.android.gms.version"
+142-->[com.google.android.gms:play-services-basement:18.1.0] /root/.gradle/caches/transforms-3/4960d96c561e6858a06c7c4ebe9984d1/transformed/jetified-play-services-basement-18.1.0/AndroidManifest.xml:22:13-58
+143            android:value="@integer/google_play_services_version" />
+143-->[com.google.android.gms:play-services-basement:18.1.0] /root/.gradle/caches/transforms-3/4960d96c561e6858a06c7c4ebe9984d1/transformed/jetified-play-services-basement-18.1.0/AndroidManifest.xml:23:13-66
+144
+145        <provider
+145-->[androidx.emoji2:emoji2:1.0.0] /root/.gradle/caches/transforms-3/e06efb625066ae05827a69eeddd88833/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:26:9-34:20
+146            android:name="androidx.startup.InitializationProvider"
+146-->[androidx.emoji2:emoji2:1.0.0] /root/.gradle/caches/transforms-3/e06efb625066ae05827a69eeddd88833/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:27:13-67
+147            android:authorities="com.misagi.jptracker.androidx-startup"
+147-->[androidx.emoji2:emoji2:1.0.0] /root/.gradle/caches/transforms-3/e06efb625066ae05827a69eeddd88833/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:28:13-68
+148            android:exported="false" >
+148-->[androidx.emoji2:emoji2:1.0.0] /root/.gradle/caches/transforms-3/e06efb625066ae05827a69eeddd88833/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:29:13-37
+149            <meta-data
+149-->[androidx.emoji2:emoji2:1.0.0] /root/.gradle/caches/transforms-3/e06efb625066ae05827a69eeddd88833/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:31:13-33:52
+150                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+150-->[androidx.emoji2:emoji2:1.0.0] /root/.gradle/caches/transforms-3/e06efb625066ae05827a69eeddd88833/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:32:17-75
+151                android:value="androidx.startup" />
+151-->[androidx.emoji2:emoji2:1.0.0] /root/.gradle/caches/transforms-3/e06efb625066ae05827a69eeddd88833/transformed/jetified-emoji2-1.0.0/AndroidManifest.xml:33:17-49
+152            <meta-data
+152-->[androidx.lifecycle:lifecycle-process:2.4.0] /root/.gradle/caches/transforms-3/c0cc5b4d6d0f3b25ceab88a10e4e3d13/transformed/jetified-lifecycle-process-2.4.0/AndroidManifest.xml:31:13-33:52
+153                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+153-->[androidx.lifecycle:lifecycle-process:2.4.0] /root/.gradle/caches/transforms-3/c0cc5b4d6d0f3b25ceab88a10e4e3d13/transformed/jetified-lifecycle-process-2.4.0/AndroidManifest.xml:32:17-78
+154                android:value="androidx.startup" />
+154-->[androidx.lifecycle:lifecycle-process:2.4.0] /root/.gradle/caches/transforms-3/c0cc5b4d6d0f3b25ceab88a10e4e3d13/transformed/jetified-lifecycle-process-2.4.0/AndroidManifest.xml:33:17-49
+155        </provider>
+156
+157        <service
+157-->[com.google.android.datatransport:transport-backend-cct:3.1.8] /root/.gradle/caches/transforms-3/8fce61937c9e1e5c78df999315974a57/transformed/jetified-transport-backend-cct-3.1.8/AndroidManifest.xml:28:9-34:19
+158            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+158-->[com.google.android.datatransport:transport-backend-cct:3.1.8] /root/.gradle/caches/transforms-3/8fce61937c9e1e5c78df999315974a57/transformed/jetified-transport-backend-cct-3.1.8/AndroidManifest.xml:29:13-103
+159            android:exported="false" >
+159-->[com.google.android.datatransport:transport-backend-cct:3.1.8] /root/.gradle/caches/transforms-3/8fce61937c9e1e5c78df999315974a57/transformed/jetified-transport-backend-cct-3.1.8/AndroidManifest.xml:30:13-37
+160            <meta-data
+160-->[com.google.android.datatransport:transport-backend-cct:3.1.8] /root/.gradle/caches/transforms-3/8fce61937c9e1e5c78df999315974a57/transformed/jetified-transport-backend-cct-3.1.8/AndroidManifest.xml:31:13-33:39
+161                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+161-->[com.google.android.datatransport:transport-backend-cct:3.1.8] /root/.gradle/caches/transforms-3/8fce61937c9e1e5c78df999315974a57/transformed/jetified-transport-backend-cct-3.1.8/AndroidManifest.xml:32:17-94
+162                android:value="cct" />
+162-->[com.google.android.datatransport:transport-backend-cct:3.1.8] /root/.gradle/caches/transforms-3/8fce61937c9e1e5c78df999315974a57/transformed/jetified-transport-backend-cct-3.1.8/AndroidManifest.xml:33:17-36
+163        </service>
+164        <service
+164-->[com.google.android.datatransport:transport-runtime:3.1.8] /root/.gradle/caches/transforms-3/2feadd5ebc6be3f1b928424b11e5ca7a/transformed/jetified-transport-runtime-3.1.8/AndroidManifest.xml:26:9-30:19
+165            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+165-->[com.google.android.datatransport:transport-runtime:3.1.8] /root/.gradle/caches/transforms-3/2feadd5ebc6be3f1b928424b11e5ca7a/transformed/jetified-transport-runtime-3.1.8/AndroidManifest.xml:27:13-117
+166            android:exported="false"
+166-->[com.google.android.datatransport:transport-runtime:3.1.8] /root/.gradle/caches/transforms-3/2feadd5ebc6be3f1b928424b11e5ca7a/transformed/jetified-transport-runtime-3.1.8/AndroidManifest.xml:28:13-37
+167            android:permission="android.permission.BIND_JOB_SERVICE" >
+167-->[com.google.android.datatransport:transport-runtime:3.1.8] /root/.gradle/caches/transforms-3/2feadd5ebc6be3f1b928424b11e5ca7a/transformed/jetified-transport-runtime-3.1.8/AndroidManifest.xml:29:13-69
+168        </service>
+169
+170        <receiver
+170-->[com.google.android.datatransport:transport-runtime:3.1.8] /root/.gradle/caches/transforms-3/2feadd5ebc6be3f1b928424b11e5ca7a/transformed/jetified-transport-runtime-3.1.8/AndroidManifest.xml:32:9-34:40
+171            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+171-->[com.google.android.datatransport:transport-runtime:3.1.8] /root/.gradle/caches/transforms-3/2feadd5ebc6be3f1b928424b11e5ca7a/transformed/jetified-transport-runtime-3.1.8/AndroidManifest.xml:33:13-132
+172            android:exported="false" />
+172-->[com.google.android.datatransport:transport-runtime:3.1.8] /root/.gradle/caches/transforms-3/2feadd5ebc6be3f1b928424b11e5ca7a/transformed/jetified-transport-runtime-3.1.8/AndroidManifest.xml:34:13-37
+173    </application>
+174
+175</manifest>

@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.misagi.jptracker.app-mergeKoubouDebugResources-2:/values-port/values-port.xml",
+            "map": [
+                {
+                    "source": "/root/.gradle/caches/transforms-3/47c74bc14d680791ae256953d81a3197/transformed/appcompat-1.4.2/res/values-port/values-port.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "55",
+                        "endOffsets": "106"
+                    }
+                }
+            ]
+        }
+    ]
+}
