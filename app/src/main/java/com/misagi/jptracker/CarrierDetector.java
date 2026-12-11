@@ -86,7 +86,7 @@ public class CarrierDetector {
         if (trackingNumber == null || trackingNumber.isEmpty()) return opts;
 
         // Amazon DA番号はそのまま処理
-        if (trackingNumber.toUpperCase().startsWith("DA") && trackingNumber.length() >= 16) {
+        if (trackingNumber.toUpperCase().startsWith("DA") && trackingNumber.length() >= 12) {
             opts.add(new TrackingOption("📦 Amazon (注文履歴)", amazonUrl()));
             return opts;
         }
@@ -182,9 +182,9 @@ public class CarrierDetector {
     private static final Pattern ALPHA_DIGITS_ALPHA =
             Pattern.compile("(?i)^[A-Z](\\d{10,14})[A-Z]$");
 
-    // Amazon DA追跡番号 (DA + 14〜20桁の英数字)
+    // Amazon DA追跡番号 (DA + 10〜20桁の英数字)
     private static final Pattern AMAZON_DA =
-            Pattern.compile("(?i)\\b(DA[0-9A-Z]{14,20})\\b");
+            Pattern.compile("(?i)\\b(DA[0-9A-Z]{10,20})\\b");
 
     // GS1-128 AI パーサー (FNC1 = \x1D)
     private static final Pattern GS1_AI00 =
