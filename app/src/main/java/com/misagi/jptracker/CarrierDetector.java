@@ -38,6 +38,7 @@ public class CarrierDetector {
         FUKUYAMA       ("福山通運",   "🐳"),
         SBS_SOKUHAI    ("SBS即配",    "🟢"),
         NIPPON_EXPRESS ("NX日本通運", "🔷"),
+        AMAZON         ("Amazon",      "📦"),
         UNKNOWN        ("不明",        "❓");
 
         public final String displayName;
@@ -83,6 +84,13 @@ public class CarrierDetector {
     public static List<TrackingOption> buildOptions(String trackingNumber) {
         List<TrackingOption> opts = new ArrayList<>();
         if (trackingNumber == null || trackingNumber.isEmpty()) return opts;
+
+        // Amazon DA番号はそのまま処理
+        if (trackingNumber.toUpperCase().startsWith("DA") && trackingNumber.length() >= 16) {
+            opts.add(new TrackingOption("📦 Amazon (注文履歴)", amazonUrl()));
+            return opts;
+        }
+
         String d = trackingNumber.replaceAll("[^0-9]", "");
         // 数字部分が12桁ならヤマト・佐川・日本郵便を候補に
         // a数字a バーコードで来た場合も含め、西濃・NX・福山も末尾に追加
@@ -174,6 +182,10 @@ public class CarrierDetector {
     private static final Pattern ALPHA_DIGITS_ALPHA =
             Pattern.compile("(?i)^[A-Z](\\d{10,14})[A-Z]$");
 
+    // Amazon DA追跡番号 (DA + 14〜20桁の英数字)
+    private static final Pattern AMAZON_DA =
+            Pattern.compile("(?i)\\b(DA[0-9A-Z]{14,20})\\b");
+
     // GS1-128 AI パーサー (FNC1 = \x1D)
     private static final Pattern GS1_AI00 =
             Pattern.compile("(?:\\(00\\)|00)([0-9]{18})");
@@ -196,6 +208,15 @@ public class CarrierDetector {
             if (inner.length() == 12) return detect12(inner, text);
             if (inner.length() == 11) return detect11(inner, text);
             if (inner.length() == 13) return detect13(inner, text);
+        }
+
+        // ---- 0b. Amazon DA追跡番号 ----
+        Matcher mDA = AMAZON_DA.matcher(text);
+        if (mDA.find()) {
+            String num = mDA.group(1).toUpperCase();
+            return new DetectionResult(
+                    Carrier.AMAZON, num, amazonUrl(), text,
+                    "Amazon 配送");
         }
 
         // ---- 1. GS1-128 / SSCC (AI 00) 解析 ----
@@ -498,6 +519,10 @@ public class CarrierDetector {
      * TrackingActivity の onPageFinished でJavaScriptを注入して自動送信する。
      * autoNo= パラメータはサーバー側では無視されるが、JS注入のトリガーに使用する。
      */
+    private static String amazonUrl() {
+        return "https://www.amazon.co.jp/gp/css/order-history";
+    }
+
     private static String fukuyamaUrl(String num) {
         return "https://seikyu.fukuyama-tsuun.com/corp/tracking_no_hunt?autoNo=" + num;
     }
