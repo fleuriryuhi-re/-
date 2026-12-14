@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 御鷺優姫工房 共通パレット（PartsManager / JpTracker） -->
+    <color name="misagi_bg">#0F1218</color>
+    <color name="misagi_surface">#181D27</color>
+    <color name="misagi_surface2">#232A38</color>
+    <color name="misagi_divider">#2C3444</color>
+    <color name="misagi_text">#ECEFF4</color>
+    <color name="misagi_text2">#9AA4B5</color>
+    <color name="misagi_primary">#4C7DF0</color>
+    <color name="misagi_gold">#E0B341</color>
+    <color name="misagi_ok">#4CD08A</color>
+    <color name="misagi_warn">#FFB454</color>
+    <color name="misagi_danger">#FF6B6B</color>
+</resources>

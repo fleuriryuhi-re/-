@@ -510,10 +510,10 @@ public class MainActivity extends AppCompatActivity {
 
     private void updateTabAppearance() {
         // ステータスタブ: アクティブ青 / 非アクティブ暗いグレー
-        int activeColor   = 0xFF1565C0;
-        int inactiveColor = 0xFF263238;
+        int activeColor   = 0xFF4C7DF0;
+        int inactiveColor = 0xFF232A38;
         int activeText    = 0xFFFFFFFF;
-        int inactiveText  = 0xFFB0BEC5;
+        int inactiveText  = 0xFF9AA4B5;
 
         tabAll.setBackgroundTintList(
                 android.content.res.ColorStateList.valueOf(currentTab == TAB_ALL ? activeColor : inactiveColor));
@@ -528,8 +528,8 @@ public class MainActivity extends AppCompatActivity {
         tabDelivered.setTextColor(currentTab == TAB_DELIVERED ? activeText : inactiveText);
 
         // タグタブ: アクティブティール / 非アクティブ暗いグレー
-        int tagActive   = 0xFF37474F;
-        int tagInactive = 0xFF263238;
+        int tagActive   = 0xFF2C3444;
+        int tagInactive = 0xFF232A38;
 
         tabTagAll.setBackgroundTintList(
                 android.content.res.ColorStateList.valueOf(currentTagTab == TAG_ALL ? tagActive : tagInactive));

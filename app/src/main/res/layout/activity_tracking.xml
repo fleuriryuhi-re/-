@@ -3,21 +3,21 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#121212">
+    android:background="#0F1218">
 
     <!-- ヘッダーバー -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="#1E1E1E"
+        android:background="#181D27"
         android:padding="12dp">
 
         <TextView
             android:id="@+id/tvCarrier"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#E0E0E0"
+            android:textColor="#ECEFF4"
             android:textSize="18sp"
             android:textStyle="bold"/>
 
@@ -25,7 +25,7 @@
             android:id="@+id/tvTrackingNum"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#9E9E9E"
+            android:textColor="#9AA4B5"
             android:textSize="13sp"
             android:paddingTop="2dp"/>
 
@@ -44,7 +44,7 @@
                 android:layout_weight="1"
                 android:text="← 戻る"
                 android:textSize="13sp"
-                android:backgroundTint="#424242"
+                android:backgroundTint="#2C3444"
                 android:textColor="#FFFFFF"
                 android:layout_marginEnd="8dp"/>
 
@@ -55,7 +55,7 @@
                 android:layout_weight="1"
                 android:text="📋 番号コピー"
                 android:textSize="12sp"
-                android:backgroundTint="#2E7D32"
+                android:backgroundTint="#2E9E64"
                 android:textColor="#FFFFFF"/>
 
         </LinearLayout>
@@ -73,7 +73,7 @@
                 android:layout_weight="1"
                 android:text="🔄 キャリア選択"
                 android:textSize="12sp"
-                android:backgroundTint="#6A1B9A"
+                android:backgroundTint="#7C5CD6"
                 android:textColor="#FFFFFF"
                 android:layout_marginEnd="8dp"/>
 
@@ -84,7 +84,7 @@
                 android:layout_weight="1"
                 android:text="🌐 ブラウザ"
                 android:textSize="12sp"
-                android:backgroundTint="#1565C0"
+                android:backgroundTint="#4C7DF0"
                 android:textColor="#FFFFFF"/>
 
         </LinearLayout>

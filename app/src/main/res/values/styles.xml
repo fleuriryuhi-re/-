@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
-        <item name="colorPrimary">#1565C0</item>
-        <item name="colorPrimaryDark">#0D47A1</item>
-        <item name="colorAccent">#42A5F5</item>
-        <item name="android:windowBackground">#121212</item>
-        <item name="android:textColor">#E0E0E0</item>
+        <item name="colorPrimary">#4C7DF0</item>
+        <item name="colorPrimaryDark">#3A64C8</item>
+        <item name="colorAccent">#E0B341</item>
+        <item name="android:windowBackground">#0F1218</item>
+        <item name="android:textColor">#ECEFF4</item>
     </style>
 </resources>

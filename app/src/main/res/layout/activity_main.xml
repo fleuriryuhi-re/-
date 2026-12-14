@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#121212">
+    android:background="#0F1218">
 
     <!-- ===== 上部固定エリア ===== -->
     <LinearLayout
@@ -17,7 +17,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="📦 JpTracker"
-            android:textColor="#E0E0E0"
+            android:textColor="#ECEFF4"
             android:textSize="24sp"
             android:textStyle="bold"
             android:gravity="center"
@@ -28,7 +28,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="日本物流バーコード 自動追跡"
-            android:textColor="#9E9E9E"
+            android:textColor="#9AA4B5"
             android:textSize="12sp"
             android:gravity="center"
             android:paddingBottom="12dp"/>
@@ -48,7 +48,7 @@
                 android:text="🔍  スキャン"
                 android:textSize="20sp"
                 android:textColor="#FFFFFF"
-                android:backgroundTint="#1565C0"
+                android:backgroundTint="#4C7DF0"
                 android:layout_marginEnd="6dp"/>
 
             <Button
@@ -59,7 +59,7 @@
                 android:text="📷 OCR"
                 android:textSize="16sp"
                 android:textColor="#FFFFFF"
-                android:backgroundTint="#00695C"/>
+                android:backgroundTint="#2FA38A"/>
 
         </LinearLayout>
 
@@ -76,9 +76,9 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:hint="追跡番号を手打ち..."
-                android:textColorHint="#616161"
-                android:textColor="#E0E0E0"
-                android:backgroundTint="#424242"
+                android:textColorHint="#6B7587"
+                android:textColor="#ECEFF4"
+                android:backgroundTint="#2C3444"
                 android:inputType="phone"
                 android:imeOptions="actionSearch"
                 android:singleLine="true"
@@ -93,8 +93,8 @@
                 android:layout_height="wrap_content"
                 android:text="✕"
                 android:textSize="16sp"
-                android:textColor="#9E9E9E"
-                android:backgroundTint="#2A2A2A"
+                android:textColor="#9AA4B5"
+                android:backgroundTint="#232A38"
                 android:paddingLeft="10dp"
                 android:paddingRight="10dp"
                 android:minWidth="0dp"
@@ -107,7 +107,7 @@
                 android:layout_height="wrap_content"
                 android:text="🔎"
                 android:textSize="20sp"
-                android:backgroundTint="#37474F"
+                android:backgroundTint="#2C3444"
                 android:paddingLeft="14dp"
                 android:paddingRight="14dp"
                 android:minWidth="0dp"/>
@@ -119,10 +119,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="スキャンボタンを押してください"
-            android:textColor="#B0BEC5"
+            android:textColor="#9AA4B5"
             android:textSize="14sp"
             android:padding="12dp"
-            android:background="#1E1E1E"
+            android:background="#181D27"
             android:layout_marginBottom="6dp"/>
 
         <!-- プログレス -->
@@ -138,11 +138,11 @@
             android:id="@+id/tvResult"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#E8F5E9"
+            android:textColor="#DFF7EA"
             android:textSize="14sp"
             android:textStyle="bold"
             android:padding="10dp"
-            android:background="#1B5E20"
+            android:background="#1F6B45"
             android:visibility="gone"
             android:layout_marginBottom="8dp"/>
 
@@ -171,7 +171,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="🕐 スキャン履歴"
-                android:textColor="#90CAF9"
+                android:textColor="#9DB8FF"
                 android:textSize="14sp"
                 android:textStyle="bold"/>
 
@@ -182,8 +182,8 @@
                 android:layout_height="wrap_content"
                 android:text="🔄"
                 android:textSize="14sp"
-                android:textColor="#B0BEC5"
-                android:backgroundTint="#1E2A35"
+                android:textColor="#9AA4B5"
+                android:backgroundTint="#232A38"
                 android:paddingTop="4dp"
                 android:paddingBottom="4dp"
                 android:paddingLeft="10dp"
@@ -197,8 +197,8 @@
                 android:layout_height="wrap_content"
                 android:text="💾"
                 android:textSize="14sp"
-                android:textColor="#A5D6A7"
-                android:backgroundTint="#1E2A35"
+                android:textColor="#7FDDA8"
+                android:backgroundTint="#232A38"
                 android:paddingTop="4dp"
                 android:paddingBottom="4dp"
                 android:paddingLeft="10dp"
@@ -212,8 +212,8 @@
                 android:layout_height="wrap_content"
                 android:text="🗑"
                 android:textSize="14sp"
-                android:textColor="#EF9A9A"
-                android:backgroundTint="#2A2A2A"
+                android:textColor="#FF9A9A"
+                android:backgroundTint="#232A38"
                 android:paddingTop="4dp"
                 android:paddingBottom="4dp"
                 android:paddingLeft="10dp"
@@ -236,7 +236,7 @@
                 android:text="🏷 全荷物"
                 android:textSize="11sp"
                 android:textColor="#FFFFFF"
-                android:backgroundTint="#37474F"
+                android:backgroundTint="#2C3444"
                 android:layout_marginEnd="2dp"
                 android:minHeight="0dp"
                 android:paddingTop="0dp"
@@ -249,8 +249,8 @@
                 android:layout_weight="1"
                 android:text="🏠 個人用"
                 android:textSize="11sp"
-                android:textColor="#B0BEC5"
-                android:backgroundTint="#263238"
+                android:textColor="#9AA4B5"
+                android:backgroundTint="#232A38"
                 android:layout_marginEnd="2dp"
                 android:minHeight="0dp"
                 android:paddingTop="0dp"
@@ -263,8 +263,8 @@
                 android:layout_weight="1"
                 android:text="🤝 顧客用"
                 android:textSize="11sp"
-                android:textColor="#B0BEC5"
-                android:backgroundTint="#263238"
+                android:textColor="#9AA4B5"
+                android:backgroundTint="#232A38"
                 android:minHeight="0dp"
                 android:paddingTop="0dp"
                 android:paddingBottom="0dp"/>
@@ -285,7 +285,7 @@
                 android:text="すべて"
                 android:textSize="12sp"
                 android:textColor="#FFFFFF"
-                android:backgroundTint="#1565C0"
+                android:backgroundTint="#4C7DF0"
                 android:layout_marginEnd="2dp"
                 android:minHeight="0dp"
                 android:paddingTop="0dp"
@@ -298,8 +298,8 @@
                 android:layout_weight="1"
                 android:text="配送中"
                 android:textSize="12sp"
-                android:textColor="#B0BEC5"
-                android:backgroundTint="#263238"
+                android:textColor="#9AA4B5"
+                android:backgroundTint="#232A38"
                 android:layout_marginEnd="2dp"
                 android:minHeight="0dp"
                 android:paddingTop="0dp"
@@ -312,8 +312,8 @@
                 android:layout_weight="1"
                 android:text="配達済み"
                 android:textSize="12sp"
-                android:textColor="#B0BEC5"
-                android:backgroundTint="#263238"
+                android:textColor="#9AA4B5"
+                android:backgroundTint="#232A38"
                 android:minHeight="0dp"
                 android:paddingTop="0dp"
                 android:paddingBottom="0dp"/>
@@ -325,9 +325,9 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:divider="#2A2A2A"
+            android:divider="#232A38"
             android:dividerHeight="1dp"
-            android:background="#1A1A1A"/>
+            android:background="#181D27"/>
 
         <!-- 履歴がない場合のプレースホルダー -->
         <TextView
@@ -335,7 +335,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="スキャン履歴はまだありません"
-            android:textColor="#424242"
+            android:textColor="#2C3444"
             android:textSize="13sp"
             android:gravity="center"
             android:padding="24dp"

@@ -11,7 +11,7 @@
         android:layout_height="match_parent"
         android:orientation="horizontal"
         android:gravity="end|center_vertical"
-        android:background="#1A1A1A"
+        android:background="#181D27"
         android:paddingEnd="8dp">
 
         <!-- ピン止め -->
@@ -22,7 +22,7 @@
             android:gravity="center"
             android:text="📌"
             android:textSize="22sp"
-            android:background="#2E7D32"
+            android:background="#2E9E64"
             android:layout_marginEnd="4dp"/>
 
         <!-- ゴミ箱 -->
@@ -33,7 +33,7 @@
             android:gravity="center"
             android:text="🗑"
             android:textSize="22sp"
-            android:background="#C62828"/>
+            android:background="#E05555"/>
     </LinearLayout>
 
     <!-- 前面: 通常コンテンツ（スライドする） -->
@@ -44,7 +44,7 @@
         android:orientation="horizontal"
         android:padding="10dp"
         android:gravity="center_vertical"
-        android:background="#1A1A1A"
+        android:background="#181D27"
         android:clickable="true"
         android:focusable="true">
 
@@ -70,7 +70,7 @@
                 android:id="@+id/tvItemCarrier"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#E0E0E0"
+                android:textColor="#ECEFF4"
                 android:textSize="14sp"
                 android:textStyle="bold"/>
 
@@ -79,7 +79,7 @@
                 android:id="@+id/tvItemNumber"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#90CAF9"
+                android:textColor="#9DB8FF"
                 android:textSize="13sp"
                 android:fontFamily="monospace"
                 android:clickable="true"
@@ -94,7 +94,7 @@
             android:id="@+id/tvItemTime"
             android:layout_width="80dp"
             android:layout_height="match_parent"
-            android:textColor="#616161"
+            android:textColor="#6B7587"
             android:textSize="11sp"
             android:gravity="center_vertical|end"
             android:clickable="true"
