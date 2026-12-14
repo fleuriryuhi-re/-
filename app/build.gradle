@@ -65,6 +65,9 @@ dependencies {
     // ローカルlib (ZXing + ToughpadSDK AAR)
     implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
 
+    // SAF（SDカードへのバックアップ）
+    implementation 'androidx.documentfile:documentfile:1.0.0'
+
     // AndroidX (Maven)
     implementation 'androidx.appcompat:appcompat:1.4.2'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'

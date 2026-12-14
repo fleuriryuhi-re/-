@@ -63,6 +63,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int SCAN_KEYCODE_1 = 0x12F; // 303
     private static final int SCAN_KEYCODE_2 = 0x131; // 305
     private static final int REQ_OCR_CAMERA = 9001;
+    private static final int REQ_PICK_BACKUP_DIR = 9101;
     private static final int REQ_TRACKING_DETAIL = 9002;
     private static final int REQ_OCR_GALLERY = 9003;
 
@@ -154,6 +155,10 @@ public class MainActivity extends AppCompatActivity {
 
         // トライアル通知チェック
         showTrialReminderIfNeeded();
+
+        // バックアップ
+        findViewById(R.id.btnBackup).setOnClickListener(v -> showBackupDialog());
+        BackupHelper.schedule(this);
 
         // 履歴クリア
         Button btnClear = findViewById(R.id.btnClearHistory);
@@ -251,6 +256,121 @@ public class MainActivity extends AppCompatActivity {
         }
         scanner.close();
         unregisterSunmiScanner();
+        // 前回から24時間以上経っていれば自動バックアップ（保険）
+        new Thread(() -> BackupHelper.backupIfDue(getApplicationContext())).start();
+    }
+
+    // ── バックアップ（SDカード） ──
+
+    private void showBackupDialog() {
+        boolean set = BackupHelper.getTreeUri(this) != null;
+        long last = BackupHelper.getLastBackup(this);
+        String lastStr = last == 0 ? "まだありません"
+                : new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.JAPAN)
+                        .format(new java.util.Date(last));
+        boolean auto = BackupHelper.isAutoEnabled(this);
+        String[] items = {
+                "📁 保存先を選ぶ（SDカードのフォルダ）",
+                "💾 今すぐバックアップ",
+                "♻️ バックアップから復元",
+                auto ? "⏰ 自動バックアップ: ON（タップでOFF）" : "⏰ 自動バックアップ: OFF（タップでON）"
+        };
+        android.widget.LinearLayout box = new android.widget.LinearLayout(this);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        box.setPadding(48, 24, 48, 0);
+
+        TextView info = new TextView(this);
+        info.setText("保存先: " + BackupHelper.getFolderLabel(this)
+                + "\n前回: " + lastStr
+                + "\n毎日1回自動保存・最新" + BackupHelper.KEEP_COUNT + "世代を保持"
+                + "\n（スキャン履歴・タグ・ピン留めが対象。課金情報は含まれません）");
+        info.setPadding(0, 0, 0, 16);
+        box.addView(info);
+
+        final AlertDialog[] dlgRef = new AlertDialog[1];
+        for (int i = 0; i < items.length; i++) {
+            final int which = i;
+            Button btn = new Button(this);
+            btn.setText(items[i]);
+            btn.setAllCaps(false);
+            btn.setOnClickListener(v -> {
+                if (dlgRef[0] != null) dlgRef[0].dismiss();
+                if (which == 0) {
+                    Intent it = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+                    it.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                            | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                            | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+                    startActivityForResult(it, REQ_PICK_BACKUP_DIR);
+                } else if (which == 1) {
+                    if (!set) {
+                        Toast.makeText(this, "先に保存先を選んでください", Toast.LENGTH_SHORT).show();
+                    } else {
+                        runBackupNow();
+                    }
+                } else if (which == 2) {
+                    showRestoreDialog();
+                } else {
+                    BackupHelper.setAutoEnabled(this, !auto);
+                    Toast.makeText(this, "自動バックアップ: " + (!auto ? "ON" : "OFF"),
+                            Toast.LENGTH_SHORT).show();
+                }
+            });
+            box.addView(btn);
+        }
+        dlgRef[0] = new AlertDialog.Builder(this)
+                .setTitle("💾 バックアップ")
+                .setView(box)
+                .setNegativeButton("閉じる", null)
+                .create();
+        dlgRef[0].show();
+    }
+
+    private void runBackupNow() {
+        Toast.makeText(this, "バックアップ中…", Toast.LENGTH_SHORT).show();
+        new Thread(() -> {
+            try {
+                String name = BackupHelper.backupNow(getApplicationContext());
+                runOnUiThread(() -> Toast.makeText(this, "✅ 保存しました: " + name,
+                        Toast.LENGTH_LONG).show());
+            } catch (Exception e) {
+                runOnUiThread(() -> new AlertDialog.Builder(this)
+                        .setTitle("バックアップ失敗")
+                        .setMessage(String.valueOf(e.getMessage()))
+                        .setPositiveButton("OK", null).show());
+            }
+        }).start();
+    }
+
+    private void showRestoreDialog() {
+        final java.util.List<androidx.documentfile.provider.DocumentFile> list =
+                BackupHelper.listBackups(this);
+        if (list.isEmpty()) {
+            Toast.makeText(this, "バックアップが見つかりません", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String[] names = new String[list.size()];
+        for (int i = 0; i < names.length; i++) names[i] = list.get(i).getName();
+        new AlertDialog.Builder(this)
+                .setTitle("復元するバックアップを選択")
+                .setItems(names, (d, which) -> new AlertDialog.Builder(this)
+                        .setTitle("復元しますか？")
+                        .setMessage(names[which] + "\n\n現在のスキャン履歴はこのバックアップの内容に置き換わります。")
+                        .setPositiveButton("復元する", (d2, w2) -> {
+                            try {
+                                BackupHelper.restore(this, list.get(which));
+                                refreshHistory();
+                                Toast.makeText(this, "✅ 復元しました", Toast.LENGTH_LONG).show();
+                            } catch (Exception e) {
+                                new AlertDialog.Builder(this)
+                                        .setTitle("復元失敗")
+                                        .setMessage(String.valueOf(e.getMessage()))
+                                        .setPositiveButton("OK", null).show();
+                            }
+                        })
+                        .setNegativeButton("キャンセル", null)
+                        .show())
+                .setNegativeButton("閉じる", null)
+                .show();
     }
 
     // ── SUNMI 内蔵スキャナ（SDK不要・ブロードキャスト方式）────────────────────
@@ -1150,6 +1270,20 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        // バックアップ保存先フォルダ選択
+        if (requestCode == REQ_PICK_BACKUP_DIR) {
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                android.net.Uri uri = data.getData();
+                getContentResolver().takePersistableUriPermission(uri,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                BackupHelper.setTreeUri(this, uri);
+                BackupHelper.schedule(this);
+                Toast.makeText(this, "✅ 保存先: " + BackupHelper.getFolderLabel(this),
+                        Toast.LENGTH_SHORT).show();
+                runBackupNow();
+            }
+            return;
+        }
         // 追跡詳細画面から戻った → そのアイテムを自動再スクレイプ
         if (requestCode == REQ_TRACKING_DETAIL) {
             if (lastViewedTrackingNumber != null && !lastViewedTrackingNumber.isEmpty()) {
