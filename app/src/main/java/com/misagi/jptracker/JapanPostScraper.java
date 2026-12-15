@@ -90,6 +90,8 @@ public class JapanPostScraper {
     // ── メイン取得メソッド ───────────────────────────────────────
 
     public static TrackResult fetch(String trackingNumber) {
+        // ハイフン・空白を除去（日本郵便の照会は数字のみを受け付ける）
+        trackingNumber = trackingNumber == null ? "" : trackingNumber.replaceAll("[^0-9A-Za-z]", "");
         // GETパラメータ付きURL (requestNo1 が正しいパラメータ名)
         String url = TRACKING_URL
                 + "?requestNo1=" + trackingNumber
@@ -127,6 +129,7 @@ public class JapanPostScraper {
         Element bestTable = null;
         int maxDateCells = 0;
         for (Element t : tables) {
+            if (t.select("table").size() > 1) continue;  // レイアウト用の外側テーブルは除外
             int dateCells = 0;
             for (Element td : t.select("td")) {
                 String txt = td.text();
