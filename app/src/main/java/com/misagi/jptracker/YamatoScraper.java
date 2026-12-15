@@ -53,13 +53,13 @@ public class YamatoScraper {
 
         Document doc;
         try {
-            doc = Jsoup.connect(POST_URL)
+            doc = SslHelper.apply(Jsoup.connect(POST_URL)
                     .userAgent(UA)
                     .header("Accept-Language", "ja,en;q=0.9")
                     .header("Referer", POST_URL)
                     .data("number00", "1")
                     .data("number01", numClean)
-                    .timeout(20_000)
+                    .timeout(20_000))
                     .post();
         } catch (IOException e) {
             return new JapanPostScraper.TrackResult("NotFound", "情報なし",

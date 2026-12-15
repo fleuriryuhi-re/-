@@ -50,11 +50,11 @@ public class SagawaScraper {
         Document doc;
         try {
             // Step 1: 入力ページでセッションクッキーを取得
-            org.jsoup.Connection.Response inputResp = Jsoup.connect(INPUT_URL)
+            org.jsoup.Connection.Response inputResp = SslHelper.apply(Jsoup.connect(INPUT_URL)
                     .userAgent(UA)
                     .header("Accept-Language", "ja,en;q=0.9")
                     .timeout(15_000)
-                    .followRedirects(false)
+                    .followRedirects(false))
                     .execute();
 
             java.util.Map<String, String> cookies = inputResp.cookies();
@@ -72,13 +72,13 @@ public class SagawaScraper {
             }
 
             // Step 2: クッキー付きで追跡検索
-            org.jsoup.Connection.Response resp = Jsoup.connect(url)
+            org.jsoup.Connection.Response resp = SslHelper.apply(Jsoup.connect(url)
                     .userAgent(UA)
                     .header("Accept-Language", "ja,en;q=0.9")
                     .header("Referer", INPUT_URL)
                     .cookies(cookies)
                     .timeout(20_000)
-                    .followRedirects(false)
+                    .followRedirects(false))
                     .execute();
 
             android.util.Log.d("Sagawa", "search status=" + resp.statusCode());

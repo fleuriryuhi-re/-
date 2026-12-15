@@ -607,6 +607,7 @@ public class MainActivity extends AppCompatActivity {
 
         executor.execute(() -> {
             int updated = 0;
+            StringBuilder debugErrors = new StringBuilder();
             for (int i = 0; i < targets.size(); i++) {
                 ScanHistoryManager.ScanRecord rec = targets.get(i);
                 if (rec.trackingNumber == null || rec.trackingNumber.isEmpty()) continue;
@@ -623,14 +624,34 @@ public class MainActivity extends AppCompatActivity {
                             ? result.events.get(result.events.size() - 1).description : "";
                     historyManager.updateStatus(rec.trackingNumber, ds, result.statusLabel, event);
                     updated++;
+                } else {
+                    // デバッグ: 失敗理由を収集
+                    String reason = result == null ? "null(例外)" :
+                            (result.error != null ? result.error : "status=" + result.status);
+                    debugErrors.append(rec.trackingNumber).append(": ").append(reason).append("\n");
                 }
             }
 
             final int finalUpdated = updated;
+            final String errors = debugErrors.toString();
             mainHandler.post(() -> {
                 btnRefreshStatus.setEnabled(true);
                 tvStatus.setText("✅ " + finalUpdated + "/" + targets.size() + "件更新しました");
                 refreshHistory();
+                // 全件失敗時はデバッグダイアログ表示
+                if (finalUpdated == 0 && !errors.isEmpty()) {
+                    new android.app.AlertDialog.Builder(MainActivity.this)
+                        .setTitle("デバッグ: 取得失敗詳細")
+                        .setMessage(errors)
+                        .setPositiveButton("コピー", (d, w) -> {
+                            android.content.ClipboardManager cm = (android.content.ClipboardManager)
+                                getSystemService(CLIPBOARD_SERVICE);
+                            cm.setPrimaryClip(android.content.ClipData.newPlainText("debug", errors));
+                            Toast.makeText(MainActivity.this, "コピーしました", Toast.LENGTH_SHORT).show();
+                        })
+                        .setNegativeButton("閉じる", null)
+                        .show();
+                }
             });
         });
     }

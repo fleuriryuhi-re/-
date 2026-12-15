@@ -64,10 +64,10 @@ public class NipponExpressScraper {
     public static JapanPostScraper.TrackResult fetch(String trackingNumber) {
         String url = String.format(TRACK_URL, trackingNumber);
         try {
-            Document doc = Jsoup.connect(url)
+            Document doc = SslHelper.apply(Jsoup.connect(url)
                 .userAgent(UA)
                 .header("Accept-Language", "ja,en;q=0.9")
-                .timeout(15_000)
+                .timeout(15_000))
                 .execute()
                 .charset("Shift_JIS")
                 .parse();
@@ -130,10 +130,10 @@ public class NipponExpressScraper {
     public static JapanPostScraper.TrackResult fetchAir(String trackingNumber) {
         String url = String.format(AIR_URL, trackingNumber);
         try {
-            Document doc = Jsoup.connect(url)
+            Document doc = SslHelper.apply(Jsoup.connect(url)
                 .userAgent(UA)
                 .header("Accept-Language", "ja,en;q=0.9")
-                .timeout(15_000)
+                .timeout(15_000))
                 .execute()
                 .charset("Shift_JIS")
                 .parse();

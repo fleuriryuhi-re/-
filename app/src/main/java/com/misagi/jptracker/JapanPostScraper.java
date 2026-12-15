@@ -100,15 +100,15 @@ public class JapanPostScraper {
 
         Document doc;
         try {
-            doc = Jsoup.connect(url)
+            doc = SslHelper.apply(Jsoup.connect(url)
                     .userAgent(UA)
                     .header("Accept-Language", "ja,en;q=0.9")
                     .header("Referer", "https://trackings.post.japanpost.jp/services/srv/search/input")
-                    .timeout(20_000)
+                    .timeout(20_000))
                     .get();
         } catch (IOException e) {
             return new TrackResult("NotFound", "情報なし",
-                    new ArrayList<>(), url, "通信エラー: " + e.getMessage());
+                    new ArrayList<>(), url, "通信エラー: " + e.getClass().getSimpleName() + ": " + e.getMessage());
         }
 
         // ── 該当なし判定 ──
@@ -193,9 +193,14 @@ public class JapanPostScraper {
         }
 
         if (events.isEmpty()) {
+            // デバッグ情報を収集
+            int tableCount = tables.size();
+            int bestRows = bestTable != null ? bestTable.select("tr").size() : 0;
+            String snippet = bodyText.length() > 200 ? bodyText.substring(0, 200) : bodyText;
             return new TrackResult("NotFound", "情報なし",
                     new ArrayList<>(), url,
-                    "追跡データが見つかりませんでした（ページ構造変更の可能性）");
+                    "テーブル解析失敗 (tables=" + tableCount + " bestRows=" + bestRows
+                    + " body=" + snippet + ")");
         }
 
         // 日本郵便は古い順で並ぶ→末尾が最新イベント
