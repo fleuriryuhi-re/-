@@ -38,6 +38,7 @@ public class CarrierDetector {
         FUKUYAMA       ("福山通運",   "🐳"),
         SBS_SOKUHAI    ("SBS即配",    "🟢"),
         NIPPON_EXPRESS ("NX日本通運", "🔷"),
+        SF_EXPRESS     ("SF Express",   "🌐"),
         AMAZON         ("Amazon",      "📦"),
         UNKNOWN        ("不明",        "❓");
 
@@ -84,6 +85,12 @@ public class CarrierDetector {
     public static List<TrackingOption> buildOptions(String trackingNumber) {
         List<TrackingOption> opts = new ArrayList<>();
         if (trackingNumber == null || trackingNumber.isEmpty()) return opts;
+
+        // SF Express (SFで始まる番号)
+        if (trackingNumber.toUpperCase().startsWith("SF") && trackingNumber.length() >= 12) {
+            opts.add(new TrackingOption("🌐 SF Express", sfExpressUrl(trackingNumber)));
+            return opts;
+        }
 
         // Amazon DA番号はそのまま処理
         if (trackingNumber.toUpperCase().startsWith("DA") && trackingNumber.length() >= 12) {
@@ -182,6 +189,11 @@ public class CarrierDetector {
     private static final Pattern ALPHA_DIGITS_ALPHA =
             Pattern.compile("(?i)^[A-Z](\\d{10,14})[A-Z]$");
 
+    // SF Express 追跡番号 (SF + 10〜13桁の数字)
+    // 順豊エクスプレス — 中国系国際物流
+    private static final Pattern SF_EXPRESS =
+            Pattern.compile("(?i)\\b(SF[0-9]{10,13})\\b");
+
     // Amazon DA追跡番号 (DA + 10〜20桁の英数字)
     private static final Pattern AMAZON_DA =
             Pattern.compile("(?i)\\b(DA[0-9A-Z]{10,20})\\b");
@@ -210,7 +222,16 @@ public class CarrierDetector {
             if (inner.length() == 13) return detect13(inner, text);
         }
 
-        // ---- 0b. Amazon DA追跡番号 ----
+        // ---- 0b. SF Express 追跡番号 ----
+        Matcher mSF = SF_EXPRESS.matcher(text);
+        if (mSF.find()) {
+            String num = mSF.group(1).toUpperCase();
+            return new DetectionResult(
+                    Carrier.SF_EXPRESS, num, sfExpressUrl(num), text,
+                    "SF Express（順豊エクスプレス）国際物流");
+        }
+
+        // ---- 0c. Amazon DA追跡番号 ----
         Matcher mDA = AMAZON_DA.matcher(text);
         if (mDA.find()) {
             String num = mDA.group(1).toUpperCase();
@@ -525,5 +546,10 @@ public class CarrierDetector {
 
     private static String fukuyamaUrl(String num) {
         return "https://seikyu.fukuyama-tsuun.com/corp/tracking_no_hunt?autoNo=" + num;
+    }
+
+    /** SF Express（順豊エクスプレス）— 17track経由で追跡（公式は登録必要） */
+    private static String sfExpressUrl(String num) {
+        return "https://t.17track.net/ja#nums=" + num;
     }
 }
