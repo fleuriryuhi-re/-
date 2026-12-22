@@ -45,6 +45,7 @@ public class ScanHistoryManager {
         public String         latestEvent    = "";   // 最新イベント文字列
         public boolean        pinned         = false; // ピン止め
         public String         tag            = "";    // "personal" or "customer"（空=未分類）
+        public String         itemName       = "";   // 品名（個人用・顧客用で記載可）
 
         public ScanRecord(String timestamp, String carrierEmoji, String carrierName,
                           String trackingNumber, String trackingUrl,
@@ -137,6 +138,7 @@ public class ScanHistoryManager {
                 r.latestEvent = o.optString("le", "");
                 r.pinned = o.optBoolean("pin", false);
                 r.tag = o.optString("tag", "");
+                r.itemName = o.optString("item", "");
                 result.add(r);
             }
         } catch (Exception e) {
@@ -158,6 +160,18 @@ public class ScanHistoryManager {
         for (ScanRecord r : list) {
             if (trackingNumber.equals(r.trackingNumber)) {
                 r.tag = tag != null ? tag : "";
+                break;
+            }
+        }
+        saveAll(list);
+    }
+
+    /** 品名更新 */
+    public void updateItemName(String trackingNumber, String itemName) {
+        List<ScanRecord> list = loadAll();
+        for (ScanRecord r : list) {
+            if (trackingNumber.equals(r.trackingNumber)) {
+                r.itemName = itemName != null ? itemName : "";
                 break;
             }
         }
@@ -199,6 +213,7 @@ public class ScanHistoryManager {
                 o.put("le",      r.latestEvent);
                 o.put("pin",     r.pinned);
                 o.put("tag",     r.tag != null ? r.tag : "");
+                o.put("item",    r.itemName != null ? r.itemName : "");
                 arr.put(o);
             }
             prefs.edit().putString(KEY_RECORDS, arr.toString()).apply();

@@ -1406,8 +1406,50 @@ public class MainActivity extends AppCompatActivity {
                     refreshHistory();
                     String label = w == 0 ? "個人用" : w == 1 ? "顧客用" : "タグなし";
                     Toast.makeText(this, "🏷 " + label + "に設定", Toast.LENGTH_SHORT).show();
+                    // 個人用・顧客用の場合は品名入力へ
+                    if (!tag.isEmpty()) {
+                        showItemNameDialog(trackingNumber);
+                    }
                 })
                 .show();
+    }
+
+    /** 品名入力ダイアログ（タグ変更や長押しからの呼び出し用） */
+    private void showItemNameDialog(String trackingNumber) {
+        showItemNameDialog(trackingNumber, null);
+    }
+
+    /** 品名入力ダイアログ（コールバック付き — スキャン直後に追跡画面を開く用） */
+    private void showItemNameDialog(String trackingNumber, Runnable onDone) {
+        // 既存の品名を取得
+        String current = "";
+        for (ScanHistoryManager.ScanRecord r : historyManager.loadAll()) {
+            if (trackingNumber.equals(r.trackingNumber)) {
+                current = r.itemName != null ? r.itemName : "";
+                break;
+            }
+        }
+        final EditText input = new EditText(this);
+        input.setHint("品名を入力（例: ノートPC, キーボード）");
+        input.setText(current);
+        input.setSelectAllOnFocus(true);
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this)
+                .setTitle("📝 品名: " + trackingNumber)
+                .setView(input)
+                .setPositiveButton("保存", (d, w) -> {
+                    String name = input.getText().toString().trim();
+                    historyManager.updateItemName(trackingNumber, name);
+                    refreshHistory();
+                    if (!name.isEmpty()) {
+                        Toast.makeText(this, "📝 品名: " + name, Toast.LENGTH_SHORT).show();
+                    }
+                    if (onDone != null) onDone.run();
+                })
+                .setNegativeButton("スキップ", (d, w) -> {
+                    if (onDone != null) onDone.run();
+                });
+        builder.show();
     }
 
     private void showTrackingPicker(CarrierDetector.DetectionResult detection,
@@ -1458,6 +1500,19 @@ public class MainActivity extends AppCompatActivity {
                                 String tag = w2 == 0 ? "personal" : w2 == 1 ? "customer" : "";
                                 historyManager.updateTag(detection.trackingNumber, tag);
                                 refreshHistory();
+
+                                // 個人用・顧客用の場合は品名入力へ
+                                if (!tag.isEmpty()) {
+                                    showItemNameDialog(detection.trackingNumber, () -> {
+                                        Intent intent2 = new Intent(MainActivity.this, TrackingActivity.class);
+                                        intent2.putExtra(TrackingActivity.EXTRA_TRACKING_URL, selectedUrl);
+                                        intent2.putExtra(TrackingActivity.EXTRA_CARRIER, selectedLabel);
+                                        intent2.putExtra(TrackingActivity.EXTRA_TRACKING_NUM, detection.trackingNumber);
+                                        intent2.putExtra(TrackingActivity.EXTRA_RAW, rawText);
+                                        startActivity(intent2);
+                                    });
+                                    return;
+                                }
 
                                 Intent intent = new Intent(MainActivity.this, TrackingActivity.class);
                                 intent.putExtra(TrackingActivity.EXTRA_TRACKING_URL, selectedUrl);
@@ -1696,13 +1751,25 @@ public class MainActivity extends AppCompatActivity {
             }
             tvCarrier.setText(carrierLine);
 
-            // 追跡番号 + 最新イベント（あれば）
-            String numLine = rec.trackingNumber != null && !rec.trackingNumber.isEmpty()
-                    ? rec.trackingNumber : rec.rawText;
-            if (!rec.latestEvent.isEmpty()) {
-                numLine += "\n" + rec.latestEvent;
+            // タグバッジ + 追跡番号 + 品名 + 最新イベント
+            StringBuilder numBuilder = new StringBuilder();
+            // タグバッジ
+            if ("personal".equals(rec.tag)) {
+                numBuilder.append("🏠個人 ");
+            } else if ("customer".equals(rec.tag)) {
+                numBuilder.append("🤝顧客 ");
             }
-            tvNumber.setText(numLine);
+            numBuilder.append(rec.trackingNumber != null && !rec.trackingNumber.isEmpty()
+                    ? rec.trackingNumber : rec.rawText);
+            // 品名
+            if (rec.itemName != null && !rec.itemName.isEmpty()) {
+                numBuilder.append("\n📝 ").append(rec.itemName);
+            }
+            // 最新イベント
+            if (!rec.latestEvent.isEmpty()) {
+                numBuilder.append("\n").append(rec.latestEvent);
+            }
+            tvNumber.setText(numBuilder.toString());
             tvTime.setText(rec.timestamp);
 
             // ── 日時タップ → スワイプ開閉トグル ──
@@ -1727,7 +1794,7 @@ public class MainActivity extends AppCompatActivity {
             tvNumber.setOnLongClickListener(v -> {
                 new AlertDialog.Builder(MainActivity.this)
                         .setTitle(rec.trackingNumber)
-                        .setItems(new String[]{"📋 追跡番号をコピー", "📤 追跡番号を共有", "🏷 タグ変更", "🔄 ステータスを更新"}, (d, w) -> {
+                        .setItems(new String[]{"📋 追跡番号をコピー", "📤 追跡番号を共有", "🏷 タグ変更", "📝 品名編集", "🔄 ステータスを更新"}, (d, w) -> {
                             if (w == 0) {
                                 android.content.ClipboardManager cm =
                                         (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
@@ -1742,6 +1809,8 @@ public class MainActivity extends AppCompatActivity {
                                 startActivity(Intent.createChooser(shareIntent, "追跡番号を共有"));
                             } else if (w == 2) {
                                 showTagPicker(rec.trackingNumber);
+                            } else if (w == 3) {
+                                showItemNameDialog(rec.trackingNumber);
                             } else {
                                 refreshSingleStatus(rec.trackingNumber);
                             }
